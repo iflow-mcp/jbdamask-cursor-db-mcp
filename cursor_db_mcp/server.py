@@ -516,3 +516,11 @@ def analyze_chat_data(project_name: str) -> str:
     
     Would you like me to focus on any specific aspect of the chat data?
     """
+
+def main():
+    """Main entry point for the MCP server"""
+    mcp.run()
+
+
+if __name__ == "__main__":
+    main()

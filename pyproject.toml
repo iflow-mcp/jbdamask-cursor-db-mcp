@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_jbdamask_cursor-db-mcp"
+version = "0.1.0"
+description = "A Model Context Protocol (MCP) server for accessing Cursor IDE's SQLite databases"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "jbdamask", email = "jbdamask@example.com"}
+]
+keywords = ["mcp", "cursor", "sqlite", "database", "ide"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "mcp>=1.0.0",
+    "pathlib>=1.0.1",
+    "typing>=3.7.4.3",
+]
+
+[project.optional-dependencies]
+cli = [
+    "mcp[cli]",
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+cursor-db-mcp-server = "cursor_db_mcp:main"
+
+[project.urls]
+Homepage = "https://github.com/jbdamask/cursor-db-mcp"
+Repository = "https://github.com/jbdamask/cursor-db-mcp"
+Issues = "https://github.com/jbdamask/cursor-db-mcp/issues"
+
+[tool.setuptools]
+packages = ["cursor_db_mcp"]
+
+[tool.setuptools.package-data]
+"*" = ["*.md", "*.txt", "img/*"]
